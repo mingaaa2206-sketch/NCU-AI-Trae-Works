@@ -1,4 +1,9 @@
-export function generateLocalScript(productInfo, style) {
+/**
+ * 3 分钟脚本模板 —— 源自 B 的 src/data/scriptTemplates.js，整合为经典脚本。
+ * generateLocalScript(productInfo, style) -> [{ time, title, action, speech }]
+ * style: 'energetic' 热情版 | 其它（默认）亲切版
+ */
+window.generateLocalScript = function (productInfo, style) {
   const { name, origin, spec, price, shipping, afterSale, sellingPoints } = productInfo;
   const points = sellingPoints.slice(0, 2).join('；');
 
@@ -57,4 +62,4 @@ export function generateLocalScript(productInfo, style) {
       speech: `发货是这么安排的：${shipping}。万一有问题，${afterSale}。不明白的先问我，弄清楚再拍就好。`
     }
   ];
-}
+};

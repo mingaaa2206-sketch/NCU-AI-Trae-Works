@@ -1,4 +1,9 @@
-export function answerQuestionLocal(question, productInfo) {
+/**
+ * 本地兜底问答 —— 源自 B 的 src/data/qaFallback.js，整合为经典脚本。
+ * answerQuestionLocal(question, productInfo) -> { reply, basis }
+ * 断网 / AI 超时也能答价格、发货、售后。
+ */
+window.answerQuestionLocal = function (question, productInfo) {
   const { name, origin, spec, price, shipping, afterSale, sellingPoints } = productInfo;
 
   if (/价格|多少钱|几块|几元|贵|优惠|规格|多大|几斤|克装/.test(question)) {
@@ -33,4 +38,4 @@ export function answerQuestionLocal(question, productInfo) {
     reply: `您问的这点我先不瞎说，这款${name}标注的产地是${origin}，页面标价${price}元；发货说明是${shipping}，售后按这条来：${afterSale}。其他细节我帮您核对清楚再答。`,
     basis: `依据产地${origin}、标价${price}元、发货和售后说明；其他问题待核实`
   };
-}
+};

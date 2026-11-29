@@ -1,4 +1,8 @@
-export const PRODUCTS = [
+/**
+ * 特产数据 —— 源自 B（助农数据专家）的 src/data/products.js，整合为经典脚本。
+ * 字段：id / name / origin / spec / price / shipping / afterSale / sellingPoints[] / complianceTips[]
+ */
+window.PRODUCTS = [
   {
     id: "orange",
     name: "赣南脐橙",
