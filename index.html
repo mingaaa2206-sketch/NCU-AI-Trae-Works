@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>县域助农 · 3 分钟直播工作台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">农</div>
+        <div class="brand-txt">
+          <h1>县域助农 · 3 分钟直播工作台</h1>
+          <p>选特产 → 出脚本 → 模拟客服，今晚就能开播</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="status" id="statusPill"><span class="dot"></span>本地兜底 · 可离线</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 1. 选品卡 -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="badge">1</span>选品卡</h2>
+          <span class="hint" id="productCount">4 个特产</span>
+        </div>
+        <div class="panel-body" id="productList"></div>
+      </section>
+
+      <!-- 2. 3 分钟脚本 -->
+      <section class="panel panel-script">
+        <div class="panel-head">
+          <h2><span class="badge">2</span>3 分钟脚本</h2>
+          <div class="head-actions">
+            <button class="btn ghost" id="prompterBtn" type="button">提词模式</button>
+            <button class="btn primary" id="playAllBtn" type="button">▶ 播报全文</button>
+          </div>
+        </div>
+        <div class="panel-body" id="scriptBody"></div>
+      </section>
+
+      <!-- 3. 客服问答 -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2><span class="badge">3</span>客服问答 · 模拟</h2>
+          <span class="hint">价格 / 发货 / 售后</span>
+        </div>
+        <div class="panel-body chat-body" id="chatBody"></div>
+        <div class="chips" id="chips"></div>
+        <form class="chat-input" id="chatForm">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="问点买家会问的…">
+          <button class="btn primary" type="submit">发送</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="compliance">
+      不承诺销量 · 不虚构产地 · 价格与时效为演示数据，产地信息以商家实供为准
+    </footer>
+  </div>
+
+  <!-- 提词模式全屏 -->
+  <div class="prompter" id="prompter">
+    <div class="prompter-head">
+      <div>
+        <h2 id="prompterTitle">提词模式</h2>
+        <p id="prompterSub"></p>
+      </div>
+      <div class="head-actions">
+        <button class="btn" id="prompterPlay" type="button">▶ 播放</button>
+        <button class="btn" id="prompterClose" type="button">退出</button>
+      </div>
+    </div>
+    <div class="prompt-text" id="promptText"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
