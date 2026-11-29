@@ -65,11 +65,15 @@
       card.dataset.id = base.id;
 
       card.innerHTML = `
-        <div class="pcard-top">
-          <span class="pname">${base.name}</span>
-          <span class="porigin" title="${base.origin}">${base.origin}</span>
+        <div class="pcard-head">
+          <div class="pthumb">${base.name.charAt(0)}</div>
+          <div class="pinfo">
+            <span class="pname">${base.name}</span>
+            <span class="porigin" title="${base.origin}">${base.origin}</span>
+          </div>
+          <span class="pradio" aria-hidden="true"></span>
         </div>
-        <div class="pprice" id="price-${base.id}">¥${price} <small>/ ${base.spec}</small></div>
+        <div class="pprice" id="price-${base.id}">¥${price}<small>/ ${base.spec}</small></div>
         <div class="ptags">${base.sellingPoints.map((s) => `<span class="ptag">${s}</span>`).join('')}</div>
         <div class="pmeta">
           <span class="meta-line">🚚 ${base.shipping}</span>
@@ -116,7 +120,7 @@
     const p = PRODUCTS.find((x) => x.id === id);
     const shown = state.overrides[id] != null ? state.overrides[id] : p.price;
     const priceEl = document.getElementById('price-' + id);
-    if (priceEl) priceEl.innerHTML = `¥${shown} <small>/ ${p.spec}</small>`;
+    if (priceEl) priceEl.innerHTML = `¥${shown}<small>/ ${p.spec}</small>`;
 
     renderScript();
   });
@@ -143,25 +147,40 @@
     });
     state.renderedSegs = segs;
 
+    const rhythm = document.createElement('div');
+    rhythm.className = 'rhythm';
+    rhythm.innerHTML = `
+      <div class="rhythm-bar">
+        <span class="rb rb-a" style="flex:30"></span>
+        <span class="rb rb-b" style="flex:60"></span>
+        <span class="rb rb-c" style="flex:60"></span>
+        <span class="rb rb-d" style="flex:30"></span>
+      </div>
+      <div class="rhythm-cap">
+        <span>当前：<b>${p.name}</b> · 总时长 3:00</span>
+        <span>4 段 · 可直接照读</span>
+      </div>
+    `;
+
     const list = document.createElement('div');
     list.className = 'script-list';
     segs.forEach((s, i) => {
       const seg = document.createElement('div');
       seg.className = 'seg';
       seg.innerHTML = `
-        <span class="seg-dot"></span>
         <div class="seg-head">
           <span class="seg-time">${s.time}</span>
           <span class="seg-label">${s.title}</span>
+          <button class="btn ghost seg-play" type="button" data-play="${i}" title="播这段">▶</button>
         </div>
         <p class="seg-action">动作：${s.action}</p>
         <p class="seg-text">${s.speech}</p>
-        <button class="btn ghost seg-play" type="button" data-play="${i}">▶ 播这段</button>
       `;
       list.appendChild(seg);
     });
 
     el.scriptBody.innerHTML = '';
+    el.scriptBody.appendChild(rhythm);
     el.scriptBody.appendChild(list);
 
     el.promptText.innerHTML = segs
@@ -207,7 +226,7 @@
     el.playAllBtn.textContent = on ? '⏹ 停止' : '▶ 播报全文';
     el.prompterPlay.textContent = on ? '⏹ 停止' : '▶ 播放';
     document.querySelectorAll('.seg-play').forEach((b) => {
-      b.textContent = on ? '⏹ 停止' : '▶ 播这段';
+      b.textContent = on ? '⏹' : '▶';
     });
   }
 
@@ -242,31 +261,47 @@
 
   // ---------- 客服问答 ----------
   function pushMsg(role, text, basis) {
-    const div = document.createElement('div');
-    div.className = 'msg ' + role;
+    const row = document.createElement('div');
+    row.className = 'msg ' + role;
 
     if (role === 'bot') {
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.textContent = '客';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+
       const who = document.createElement('div');
       who.className = 'who';
       who.textContent = '客服小助手';
-      const span = document.createElement('span');
-      span.textContent = text;
-      div.appendChild(who);
-      div.appendChild(span);
+
+      const body = document.createElement('div');
+      body.className = 'text';
+      body.textContent = text;
+
+      bubble.appendChild(who);
+      bubble.appendChild(body);
 
       if (basis) {
         const b = document.createElement('div');
         b.className = 'basis';
         b.textContent = '依据：' + basis;
-        div.appendChild(b);
+        bubble.appendChild(b);
       }
+
+      row.appendChild(avatar);
+      row.appendChild(bubble);
     } else {
-      div.textContent = text;
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      row.appendChild(bubble);
     }
 
-    el.chatBody.appendChild(div);
+    el.chatBody.appendChild(row);
     el.chatBody.scrollTop = el.chatBody.scrollHeight;
-    return div;
+    return row;
   }
 
   function pushBot(text, basis) {
@@ -274,12 +309,12 @@
   }
 
   function showTyping() {
-    const div = document.createElement('div');
-    div.className = 'msg bot';
-    div.innerHTML = '<div class="who">客服小助手</div><span class="dots"><i></i><i></i><i></i></span>';
-    el.chatBody.appendChild(div);
+    const row = document.createElement('div');
+    row.className = 'msg bot';
+    row.innerHTML = '<div class="avatar">客</div><div class="bubble"><div class="who">客服小助手</div><span class="dots"><i></i><i></i><i></i></span></div>';
+    el.chatBody.appendChild(row);
     el.chatBody.scrollTop = el.chatBody.scrollHeight;
-    return div;
+    return row;
   }
 
   function updateStatus() {
