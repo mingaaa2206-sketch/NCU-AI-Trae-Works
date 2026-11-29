@@ -544,6 +544,42 @@ body {
   .porigin { max-width: none; }
 }
 
+/* ---------- 新增录入、配置与播放状态 ---------- */
+.btn-sm { padding: 4px 9px; font-size: 12px; }
+.seg.playing { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 6px 18px rgba(47,125,79,.14); }
+.seg.playing::before { background: var(--accent); width: 4px; }
+.seg.playing .seg-play { background: var(--brand); color: #fff; }
+.btn:disabled, .chip:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+body.overlay-open { overflow: hidden; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; padding: 16px; background: rgba(17,28,22,.5); overflow-y: auto; overscroll-behavior: contain; }
+.modal-backdrop.show { display: grid; }
+.modal { width: 100%; max-width: 540px; max-height: calc(100dvh - 32px); display: flex; flex-direction: column; background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex: none; }
+.modal-head h2 { margin: 0; font-size: 16px; }
+.modal-body { padding: 16px 18px; overflow-y: auto; min-height: 0; }
+.form-row { display: grid; gap: 12px; margin-bottom: 14px; }
+.two-col { grid-template-columns: 1fr 1fr; }
+.form-row label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; min-width: 0; }
+.form-row input, .form-row textarea, .form-row select { width: 100%; padding: 9px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.form-row textarea { resize: vertical; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.modal-tip, .form-feedback { font-size: 12px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+.form-feedback { color: #8a5a12; }
+.modal-foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pthumb { background: var(--brand-soft); color: var(--brand-dark); }
+.pname, .seg-text, .seg-action, .prompt-text, .rhythm-cap, .prompter-head { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; padding: 12px; }
+  .top-right { flex-wrap: wrap; }
+  .panel-head { flex-wrap: wrap; }
+  .two-col { grid-template-columns: 1fr; }
+  .modal-backdrop { padding: 8px; }
+  .modal { max-height: calc(100dvh - 16px); }
+  .chat-input input { min-width: 0; }
+  .prompter-head { flex-wrap: wrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

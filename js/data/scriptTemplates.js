@@ -5,7 +5,8 @@
  */
 window.generateLocalScript = function (productInfo, style) {
   const { name, origin, spec, price, shipping, afterSale, sellingPoints } = productInfo;
-  const points = sellingPoints.slice(0, 2).join('；');
+  const points = (sellingPoints || []).filter(Boolean).join('；');
+  const pointSpeech = points ? `商品资料标注：${points}。` : '更多商品特点还待核实，咱先看页面和包装说明。';
 
   if (style === 'energetic') {
     return [
@@ -13,25 +14,25 @@ window.generateLocalScript = function (productInfo, style) {
         time: '0:00-0:30',
         title: '破冰留人',
         action: '拿起产品，对着镜头打招呼',
-        speech: `乡亲们，来看看咱这款${name}！我拿近点给大家瞧瞧，咱慢慢说，不着急。`
+        speech: `朋友们，看过来！今天一起看看这款${name}！想看细节吗？扣个“看”，我把产品拿近些！`
       },
       {
         time: '0:30-1:30',
         title: '品质实证',
         action: '展示实物、包装与可核对的产地信息',
-        speech: `这款标注的产地是${origin}。大家看实物和包装，${points}。要是想看哪一处，评论里告诉我，我拿近点给你看。`
+        speech: `产地看这里：${origin}，这是商品标注的信息！${pointSpeech}想看实物还是包装？评论告诉我，我拿近点给大家看！`
       },
       {
         time: '1:30-2:30',
         title: '价格机制',
         action: '展示规格与店铺页面价格',
-        speech: `咱这款是${spec}，页面标价${price}元。下单前看看页面上的实时价格和规格，合适再拍，买得明白才放心。`
+        speech: `规格${spec}，页面标价${price}元！看清楚了吗？想核对价格就扣个“价格”！下单前看页面实时价格和规格，适合自己再拍！`
       },
       {
         time: '2:30-3:00',
         title: '售后兜底与引导',
         action: '指向发货、售后说明与商品链接',
-        speech: `发货这块是${shipping}。售后也给大家说明白：${afterSale}。有疑问先问我，觉得合适再点链接看看。`
+        speech: `发货怎么安排？${shipping}！售后也说明白：${afterSale}。还有什么想问的？评论打出来！先核对，再选购，合适就点链接看看！`
       }
     ];
   }
@@ -47,7 +48,7 @@ window.generateLocalScript = function (productInfo, style) {
       time: '0:30-1:30',
       title: '品质实证',
       action: '展示实物、包装与可核对的产地信息',
-      speech: `这款标注的产地是${origin}，你们看实物和包装，${points}。有什么想看的，尽管问，我给大伙看清楚。`
+      speech: `这款标注的产地是${origin}，咱一起看看实物和包装。${pointSpeech}有什么想看的，尽管问，我给大伙看清楚。`
     },
     {
       time: '1:30-2:30',
